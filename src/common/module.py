@@ -1,4 +1,5 @@
 import requests
+import pandas as pd
 
 """
 API Structure:-
@@ -65,12 +66,20 @@ class GetData:
     def get_payload_keys(self, payload):
         """
         payload should be in json format
+        this function returns a dataframe with all the fields of this
+        API and their data type
         """
-        return payload.keys()
+        pdf = pd.DataFrame(payload["field"])
+        return pdf
 
 
 class DataConversion:
-    pass
+    def __init__(self):
+        self.payload = []
+
+    def conv_to_df(self, payload):
+        pdf = pd.DataFrame(payload["records"])
+        return pdf
 
 
 class DataCleaning:
@@ -79,15 +88,18 @@ class DataCleaning:
 
 ######################################################### notebook code #########################################################
 # gdp_data_api_obj = APICreation()
+# data_conv = DataConversion()
 
 # gdp_data_get_obj = GetData(
-#     gdp_data_api_obj.url,
-#     gdp_data_api_obj.params,
-#     gdp_data_api_obj.headers
+#     gdp_data_api_obj.url, gdp_data_api_obj.params, gdp_data_api_obj.headers
 # )
 
 # res = gdp_data_get_obj.get_response()
 # payload = gdp_data_get_obj.get_json_response(res)
 # keys = gdp_data_get_obj.get_payload_keys(payload)
+# pdf = data_conv.conv_to_df(payload=payload)
 
-# print(payload["records"])
+# # print(payload["records"])
+# # print(keys)
+# # print(payload)
+# # print(pdf.head())
