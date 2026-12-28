@@ -83,7 +83,11 @@ class DataConversion:
 
 
 class DataCleaning:
-    pass
+    def __init__(self):
+        pass
+
+    def test():
+        return "this works"
 
 
 ######################################################### notebook code #########################################################
