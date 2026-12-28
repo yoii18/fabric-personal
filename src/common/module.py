@@ -86,7 +86,7 @@ class DataCleaning:
     def __init__(self):
         pass
 
-    def test():
+    def test(self):
         return "this works"
 
 
